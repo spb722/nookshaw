@@ -1,0 +1,10 @@
+{
+  "mainBinaryName": "Nookshaw",
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

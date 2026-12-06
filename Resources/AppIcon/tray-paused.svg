@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="92 92 840 840" width="840" height="840">
+  <defs><clipPath id="body"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath></defs>
+  <g clip-path="url(#body)">
+    <rect x="100" y="100" width="824" height="824" fill="#C67139"/>
+    <path d="M293.1 924 V486.2 A218.9 218.9 0 0 1 730.9 486.2 V924 Z" fill="#F5EAD8"/>
+    <rect x="400" y="560" width="64" height="250" rx="32" fill="#C67139"/><rect x="560" y="560" width="64" height="250" rx="32" fill="#C67139"/>
+  </g>
+</svg>

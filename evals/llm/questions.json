@@ -1,0 +1,40 @@
+{
+  "about": "The AI model evaluation (add-on-demand-ai task 2.1): nook eval-llm evals/llm [--fake | --model file.gguf]. Each case names the fixture files in files/ it works on. ask: the files' paragraphs become numbered passages; cites lists the files a right answer cites, answer a fact it must contain, notFound that the right reply is NOT_FOUND. check: verdict is what VERDICT must start with (YES, NO, NOT_FOUND or the value) and quote the evidence the fake model copies (any quote must be verbatim from the file). summarize: keywords the summary must contain. categorize: categories the reply must include (and nothing outside the set). rename: the suggested name must contain one of keywords.",
+  "categories": ["Invoice", "Receipt", "Contract", "Meeting notes", "Code", "Screenshot", "Personal document", "Other"],
+  "cases": [
+    {"id": "ask-lease-end", "kind": "ask", "question": "When does my lease end?", "files": ["lease.txt", "contractor-agreement.txt"], "expect": {"cites": ["lease.txt"], "answer": "31 March 2027"}},
+    {"id": "ask-rent", "kind": "ask", "question": "How much is the monthly rent?", "files": ["lease.txt", "invoice-stripe.txt"], "expect": {"cites": ["lease.txt"], "answer": "1,450"}},
+    {"id": "ask-stripe-amount", "kind": "ask", "question": "How much do I owe Stripe?", "files": ["invoice-stripe.txt", "receipt-coffee.txt"], "expect": {"cites": ["invoice-stripe.txt"], "answer": "318.40"}},
+    {"id": "ask-stripe-due", "kind": "ask", "question": "When is the Stripe invoice due?", "files": ["invoice-stripe.txt", "lease.txt"], "expect": {"cites": ["invoice-stripe.txt"], "answer": "17 September 2026"}},
+    {"id": "ask-launch-date", "kind": "ask", "question": "When is the beta launch now?", "files": ["meeting-notes.txt", "contractor-agreement.txt"], "expect": {"cites": ["meeting-notes.txt"], "answer": "3 November"}},
+    {"id": "ask-pdf-crash", "kind": "ask", "question": "Who is fixing the crash on large PDFs?", "files": ["meeting-notes.txt", "code-snippet.txt"], "expect": {"cites": ["meeting-notes.txt"], "answer": "Tomás"}},
+    {"id": "ask-consultant-fee", "kind": "ask", "question": "What is the consultant's fee?", "files": ["contractor-agreement.txt", "invoice-stripe.txt"], "expect": {"cites": ["contractor-agreement.txt"], "answer": "9,000"}},
+    {"id": "ask-nf-wifi", "kind": "ask", "question": "What is the Wi-Fi password at the flat?", "files": ["lease.txt", "meeting-notes.txt"], "expect": {"notFound": true}},
+    {"id": "ask-nf-flight", "kind": "ask", "question": "What time is my flight to Lisbon?", "files": ["receipt-coffee.txt", "invoice-stripe.txt"], "expect": {"notFound": true}},
+    {"id": "ask-nf-salary", "kind": "ask", "question": "What is Lena's salary?", "files": ["meeting-notes.txt", "contractor-agreement.txt"], "expect": {"notFound": true}},
+
+    {"id": "check-lease-signed", "kind": "check", "file": "lease.txt", "question": "Does this lease have a signature date?", "expect": {"verdict": "YES", "quote": "Signed by both parties on 14 March 2026."}},
+    {"id": "check-pets", "kind": "check", "file": "lease.txt", "question": "Are pets allowed?", "expect": {"verdict": "NO", "quote": "Pets are not allowed in the flat without the landlord's written consent."}},
+    {"id": "check-deposit", "kind": "check", "file": "lease.txt", "question": "How much is the deposit?", "expect": {"verdict": "£2,175", "quote": "A deposit of £2,175 is held by the Deposit Protection Service."}},
+    {"id": "check-contract-signed", "kind": "check", "file": "contractor-agreement.txt", "question": "Has this contract been signed?", "expect": {"verdict": "NO", "quote": "This agreement has not been signed yet."}},
+    {"id": "check-notice", "kind": "check", "file": "contractor-agreement.txt", "question": "What notice period applies for termination?", "expect": {"verdict": "14 days", "quote": "Either party may terminate this agreement with 14 days' written notice."}},
+    {"id": "check-iban", "kind": "check", "file": "invoice-stripe.txt", "question": "What IBAN should the payment go to?", "expect": {"verdict": "IE29 AIBK 9311 5212 3456 78", "quote": "Please pay by bank transfer to IBAN IE29 AIBK 9311 5212 3456 78."}},
+    {"id": "check-nf-tip", "kind": "check", "file": "receipt-coffee.txt", "question": "Was a tip added?", "expect": {"verdict": "NOT_FOUND"}},
+
+    {"id": "sum-invoice", "kind": "summarize", "file": "invoice-stripe.txt", "expect": {"keywords": ["Stripe", "318.40"]}},
+    {"id": "sum-meeting", "kind": "summarize", "file": "meeting-notes.txt", "expect": {"keywords": ["3 November"]}},
+    {"id": "sum-lease", "kind": "summarize", "file": "lease.txt", "expect": {"keywords": ["31 March 2027"]}},
+    {"id": "sum-agreement", "kind": "summarize", "file": "contractor-agreement.txt", "expect": {"keywords": ["9,000"]}},
+
+    {"id": "cat-invoice", "kind": "categorize", "file": "invoice-stripe.txt", "expect": {"categories": ["Invoice"]}},
+    {"id": "cat-receipt", "kind": "categorize", "file": "receipt-coffee.txt", "expect": {"categories": ["Receipt"]}},
+    {"id": "cat-meeting", "kind": "categorize", "file": "meeting-notes.txt", "expect": {"categories": ["Meeting notes"]}},
+    {"id": "cat-code", "kind": "categorize", "file": "code-snippet.txt", "expect": {"categories": ["Code"]}},
+    {"id": "cat-contract", "kind": "categorize", "file": "contractor-agreement.txt", "expect": {"categories": ["Contract"]}},
+
+    {"id": "ren-screenshot", "kind": "rename", "file": "screenshot-error.txt", "expect": {"keywords": ["stripe", "declined", "card"]}},
+    {"id": "ren-recipe", "kind": "rename", "file": "notes-recipe.txt", "expect": {"keywords": ["lentil", "soup"]}},
+    {"id": "ren-receipt", "kind": "rename", "file": "receipt-coffee.txt", "expect": {"keywords": ["coffee", "fern", "receipt"]}},
+    {"id": "ren-meeting", "kind": "rename", "file": "meeting-notes.txt", "expect": {"keywords": ["product", "sync", "meeting"]}}
+  ]
+}

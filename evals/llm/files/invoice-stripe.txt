@@ -1,0 +1,12 @@
+INVOICE INV-2041
+
+From: Stripe Payments Europe Ltd
+To: Orbit Design Studio
+
+Invoice date: 3 September 2026
+Due date: 17 September 2026
+
+Description: Payment processing fees, August 2026
+Amount due: €318.40 (VAT included)
+
+Please pay by bank transfer to IBAN IE29 AIBK 9311 5212 3456 78.

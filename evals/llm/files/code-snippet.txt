@@ -1,0 +1,8 @@
+// retry.swift
+func withRetry<T>(attempts: Int = 3, delay: Double = 0.5, _ body: () throws -> T) rethrows -> T {
+    for attempt in 1..<attempts {
+        if let value = try? body() { return value }
+        Thread.sleep(forTimeInterval: delay * Double(attempt))
+    }
+    return try body()
+}

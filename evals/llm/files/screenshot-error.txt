@@ -1,0 +1,7 @@
+Screenshot 2026-10-17 at 10.42.png (text recognized in the picture)
+
+Stripe Dashboard
+Payments
+Error: Your card was declined. (code: card_declined)
+Request ID: req_7Hc2Lq
+Try again or use a different payment method.

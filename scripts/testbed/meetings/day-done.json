@@ -1,0 +1,60 @@
+[
+  {
+    "id": "standup",
+    "title": "Standup",
+    "start": "2026-10-20T10:00:00Z",
+    "end": "2026-10-20T10:30:00Z",
+    "isAllDay": false,
+    "calendarID": "Google/Work",
+    "isCancelled": false,
+    "myStatus": "accepted",
+    "attendeeNames": [],
+    "notes": "https://meet.google.com/abc-defg-hij"
+  },
+  {
+    "id": "review",
+    "title": "Design review",
+    "start": "2026-10-20T16:00:00Z",
+    "end": "2026-10-20T17:00:00Z",
+    "isAllDay": false,
+    "calendarID": "Google/Work",
+    "isCancelled": false,
+    "myStatus": "accepted",
+    "attendeeNames": [],
+    "location": "https://acme.zoom.us/j/81234567890"
+  },
+  {
+    "id": "declinedlate",
+    "title": "Late call",
+    "start": "2026-10-20T19:00:00Z",
+    "end": "2026-10-20T20:00:00Z",
+    "isAllDay": false,
+    "calendarID": "Google/Work",
+    "isCancelled": false,
+    "myStatus": "declined",
+    "attendeeNames": []
+  },
+  {
+    "id": "planning",
+    "title": "Planning",
+    "start": "2026-10-21T09:00:00Z",
+    "end": "2026-10-21T10:00:00Z",
+    "isAllDay": false,
+    "calendarID": "Google/Work",
+    "isCancelled": false,
+    "myStatus": "accepted",
+    "attendeeNames": [],
+    "notes": "Join with Google Meet: https://meet.google.com/pln-abcd-xyz"
+  },
+  {
+    "id": "later",
+    "title": "Quarterly review",
+    "start": "2026-10-21T14:00:00Z",
+    "end": "2026-10-21T15:00:00Z",
+    "isAllDay": false,
+    "calendarID": "Google/Work",
+    "isCancelled": false,
+    "myStatus": "accepted",
+    "attendeeNames": []
+  }
+]

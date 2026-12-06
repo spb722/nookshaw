@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 17" width="14" height="17">
+  <!-- The menu-bar mark: a 14 × 17 alcove, its top fully round, 3-point bottom corners, a 2-point stroke on the
+       centerline 1 point in. StatusIcon (Sources/NookshawApp/StatusMenu.swift) draws the same in code. -->
+  <path d="M1 14 V7 A6 6 0 0 1 13 7 V14 A2 2 0 0 1 11 16 H3 A2 2 0 0 1 1 14 Z" fill="none" stroke="#000" stroke-width="2"/>
+</svg>

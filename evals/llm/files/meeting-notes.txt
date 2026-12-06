@@ -1,0 +1,11 @@
+Product sync — 8 October 2026
+
+Attendees: Priya, Tomás, Lena
+
+Decisions:
+The beta launch moves from 20 October to 3 November 2026 so the search filters can ship with it.
+Lena owns the release notes.
+
+Action items:
+Tomás will fix the crash on large PDFs before 24 October.
+Priya will book the usability study with five customers.

@@ -1,0 +1,37 @@
+{
+  "fill" : {
+    "solid" : "srgb:0.77647,0.44314,0.22353,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "glow.svg",
+          "name" : "glow"
+        }
+      ],
+      "name" : "Glow"
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "figure.svg",
+          "name" : "figure"
+        }
+      ],
+      "name" : "Figure"
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "alcove.svg",
+          "name" : "alcove"
+        }
+      ],
+      "name" : "Alcove"
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}
