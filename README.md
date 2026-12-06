@@ -6,7 +6,7 @@
 Search the files on your computer by what's in them, with Google DeepMind's
 <a href="https://huggingface.co/google/embeddinggemma-2">EmbeddingGemma 2</a>.</p>
 
-<p align="center"><b>No releases yet: <a href="#build-from-source">build it from source</a></b> (Mac first)<br>
+<p align="center"><b><a href="https://github.com/spb722/nookshaw/releases/latest">Download for Mac</a></b> (Apple Silicon, macOS 14 or later) · <a href="#install">how to install</a><br>
 <sub>Free and open source. Everything runs on your computer.</sub></p>
 
 <p align="center"><img src="docs/demo.gif" width="800" alt="Nookshaw's search panel on a Mac, on Windows and on Linux: a zebra in a video, a podcast minute, a clause in a lease, a dog on the beach in English, Bengali and Arabic, and code that opens in Zed."></p>
@@ -57,8 +57,52 @@ if you choose one, and asks you each time. The update check sends nothing about 
 
 ## Install
 
-There are no Nookshaw releases yet. On a Mac (Apple Silicon, macOS 14 or later), [build it from source](#build-from-source):
-`./build.sh` makes `build.noindex/Nookshaw.app`; drag it to Applications. Windows and Linux builds come later.
+On a Mac with Apple Silicon (M1 or later) and macOS 14 or later:
+
+1. Download `Nookshaw-<version>.dmg` from the [latest release](https://github.com/spb722/nookshaw/releases/latest).
+2. Open the DMG and drag **Nookshaw** onto **Applications**.
+3. Open Nookshaw from Applications. macOS blocks it the first time (see below). After you allow it once, it opens
+   normally.
+
+Windows and Linux builds come later. You can also [build it from source](#build-from-source).
+
+### Getting past "Apple could not verify Nookshaw"
+
+Nookshaw isn't signed with a paid Apple Developer ID or notarized by Apple yet, so Gatekeeper (the macOS check on
+downloaded apps) stops it the first time. The app is the same code as this repository. Allow it one of two ways:
+
+**System Settings (no Terminal):**
+
+1. Open Nookshaw. When macOS says it can't verify the app, click **Done** (not Move to Trash).
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to "Nookshaw was blocked to protect your Mac", click **Open Anyway**, enter your Mac password, then click
+   **Open Anyway** again.
+
+**Terminal (one command):** this removes the "downloaded from the internet" mark that triggers the check.
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Nookshaw.app
+```
+
+If macOS says the app "is damaged and can't be opened", the Terminal command fixes it too. The app isn't damaged:
+that message is how macOS describes some unsigned downloads.
+
+### Permissions it asks for
+
+Nookshaw asks only when you first use the feature that needs it. You can change each one later in **System Settings
+→ Privacy & Security**.
+
+| Permission | Asked when | Needed for |
+|---|---|---|
+| Desktop, Documents, Downloads, removable drives | You add one of those folders to index | Reading the files you chose |
+| Accessibility | You first use Keyboard Lock or Paste in Clipboard History | Blocking keys, pressing ⌘V for you |
+| Calendars | You turn on Meetings | Showing upcoming meetings and join links |
+| Automation (QuickTime Player) | You open a recording at the moment that matched | Jumping to that moment |
+
+On first launch Nookshaw downloads the search model once. After that, indexing and search run on your Mac.
+
+Because these builds aren't signed with a Developer ID, macOS may ask for some permissions again after you install a
+new version.
 
 ## Using it
 
