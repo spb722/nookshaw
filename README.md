@@ -9,7 +9,7 @@ Search the files on your computer by what's in them, with Google DeepMind's
 <p align="center"><b><a href="https://github.com/spb722/nookshaw/releases/latest">Download for Mac</a></b> (Apple Silicon, macOS 14 or later) · <a href="#install">how to install</a><br>
 <sub>Free and open source. Everything runs on your computer.</sub></p>
 
-<p align="center"><img src="docs/demo.gif" width="800" alt="Nookshaw's search panel on a Mac, on Windows and on Linux: a zebra in a video, a podcast minute, a clause in a lease, a dog on the beach in English, Bengali and Arabic, and code that opens in Zed."></p>
+<p align="center"><img src="docs/demo.gif" width="800" alt="Nookshaw on a Mac: typing &quot;Sachin playing Rubik's cube&quot; finds a 2012 phone video at the moment it happens and plays it in Quick Look, then &quot;how much did I pay amazon&quot; finds an Amazon invoice PDF, though the invoice never uses those words."></p>
 
 <p align="center"><sub>The Mac app's new look, in light and dark:</sub></p>
 
