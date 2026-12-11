@@ -27,23 +27,31 @@ Search the files on your computer by what's in them, with Google DeepMind's
 <img src="docs/screenshots/25-meetings-window-light.png" width="184" alt="Today's meetings: the next one highlighted, each with a Join button."></picture>
 </p>
 
-EmbeddingGemma 2 is the multimodal embedding model Google DeepMind released in October 2026. It puts text, images,
-audio and video into one shared space: a photo of a dog on a beach lands next to the words "a dog on the beach", and a
-recording of someone talking about sleep lands next to "where they talk about sleep". It understands more than 100
-languages, it's open (Apache 2.0), and at 740M parameters it's small enough to run on a laptop.
+**You know it's on your laptop somewhere.** A screenshot of an error, the invoice for that mouse, a video from years
+ago. But it's called `IMG_4821.png`, or `final_final_v2.pdf`, or it's sitting in `untitled folder (7)`, and you never
+sorted any of it. Nookshaw is for the rest of us: you don't organize anything. Describe what's *in* the file, in your
+own words, and it digs it up.
 
-Nookshaw brings that to the files on your computer, on a Mac, on Windows or on Linux. Pick the folders to search, and it
-reads the pictures, PDFs, documents, recordings and videos in them. Then describe what you're looking for, in your own
-words, and it finds the match, whatever kind of file it is.
+It reads what's inside your files, not only their names: the text in a PDF, what a photo shows, the words on a
+screenshot, what's said in a recording, what happens in a video. It does that with
+[EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2), the multimodal model Google DeepMind released in
+October 2026, which puts text, images, audio and video in one shared space, so "a dog on the beach" lands right next to
+the photo of one. The model knows more than 100 languages, it's open (Apache 2.0), and at 740M parameters it runs on a
+laptop, on your laptop, with no cloud.
+
+Pick the folders once. Nookshaw indexes them in the background and keeps up as new files arrive, so the screenshot you
+took a minute ago is already findable.
 
 ## What you can find
 
+- "Sachin playing Rubik's cube" opens a 2012 phone video at the moment it happens
+- "laptop mouse invoice Amazon" goes straight to page 2 of the invoice, where the mouse is
 - "zebra in a video" opens the clip at the moment the zebra shows up
 - "where they talk about sleep" jumps to that minute of a podcast
 - "the clause about pets in the lease" shows the PDF page
-- "a dog on the beach" finds the photo, and "payment declined error" the screenshot
-- a search in English can find a note written in Bengali, Arabic or any of the model's 100+ languages, and the other
-  way around
+- "payment declined error" finds the screenshot, by the words on it
+- a search in English finds a note written in Bengali, Arabic or any of the model's 100+ languages, and the other way
+  around
 - "code: retry a failed call with backoff" finds the function in your projects, if you turn on code search
 
 Exact words count too. Invoice numbers, error codes and names are matched as written, in file names and document text,
@@ -51,9 +59,12 @@ so a search gets both the meaning and the exact string. On a Mac that includes t
 
 ## Private
 
-Nothing you index leaves your computer. Nookshaw goes online only to download the model once and to check for updates
-once a day. The optional AI (see AI) runs on your computer too; it sends file text to a cloud service only
-if you choose one, and asks you each time. The update check sends nothing about your files, and you can turn it off. No account, no telemetry.
+Your files are yours, and they stay on your Mac. Nookshaw reads them on your computer, keeps its index on your
+computer, and searches on your computer. It goes online once, to download the model, and never uploads anything
+about your files. No account, no telemetry, nothing to sign up for.
+
+The optional AI features (see AI) run locally too. They send file text to a cloud service only if you pick one, and
+they ask you every time.
 
 ## Install
 
